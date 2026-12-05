@@ -5,7 +5,7 @@
 #include <string.h>
 
 Queue InitQueue(int m) {
-    Queue q = (Queue)malloc(sizeof(Queue));
+    Queue q = (Queue)malloc(sizeof(*q));
     if (!q)
         return NULL;
     else {
@@ -28,7 +28,8 @@ int EnQueue(Queue q, char * e) {
     if (!p)
         return -1;
     else {
-        p->str = (char *)malloc(strlen(e));
+        p->str = (char *)malloc(strlen(e) + 1);
+        p->next = NULL;
         strcpy(p->str, e);
         q->rear->next = p;
         q->rear = p;
@@ -45,10 +46,12 @@ int DeQueue(Queue q, char *e) {
     else {
         qnode * p = q->front->next;
         strcpy(e, p->str);
-        q->front = q->front->next;
+        q->front->next = p->next;
         if (q->rear == p)
             q->rear = q->front;
+        free(p->str);
         free(p);
+        q->len --;
         return 1;
     }
 }
@@ -71,8 +74,8 @@ int empty_q(Queue q) {
 
 int Locate_q(Queue q, char *e) {
     qnode *p = q->front->next;
-    int i = 1;
-    while (strcmp(p->str, e) != 0 && p) {
+    int i = 0;
+    while (p && strcmp(p->str, e) != 0) {
         p = p->next;
         i ++;
     }
@@ -88,4 +91,15 @@ void show_q(Queue q) {
         p = p->next;
         i ++;
     }
+}
+
+void DestroyQueue(Queue q) {
+    qnode *p = q->front, *pt;
+    while (p) {
+        pt = p;
+        p = p->next;
+        free(pt->str);
+        free(pt);
+    }
+    free(q);
 }

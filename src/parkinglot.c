@@ -4,7 +4,7 @@
 #include <stdlib.h>
 
 parking_lot InitPL() {
-    parking_lot pl = (parking_lot)malloc(sizeof(parking_lot));
+    parking_lot pl = (parking_lot)malloc(sizeof(*pl));
     if (!pl)
         return NULL;
     printf("请输入停车场容量和等待队列容量：");
@@ -53,6 +53,7 @@ int leave(parking_lot pl, char *str) {
             DeQueue(pl->q, s0);
             Push(pl->s, s0);
         }
+        DestroyStack(tmp);
         return 1;
     }
     else {
@@ -98,4 +99,11 @@ void show(parking_lot pl, int i) {
             break;
         }
     }
+}
+
+void destroyPL(parking_lot pl) {
+    DestroyStack(pl->s);
+    DestroyQueue(pl->q);
+    pl->s = NULL;
+    pl->q = NULL;
 }

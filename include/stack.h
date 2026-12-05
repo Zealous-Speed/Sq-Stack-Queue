@@ -13,5 +13,6 @@ int Pop(Stack s, char *e);
 int empty_s(Stack s);
 int Locate_s(Stack s, char *e);
 void show_s(Stack s);
+void DestroyStack(Stack s);
 
 #endif

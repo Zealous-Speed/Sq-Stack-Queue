@@ -17,6 +17,6 @@ int main(void) {
     scanf("%s", str);
     leave(pl, str);
     show(pl, 3);
+    destroyPL(pl);
     return 0;
 }
-

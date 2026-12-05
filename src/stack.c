@@ -5,7 +5,7 @@
 #include <string.h>
 
 Stack InitStack(int n) {
-    Stack s = (Stack)malloc(n * sizeof(Stack));
+    Stack s = (Stack)malloc(n * sizeof(*s));
     if (!s) return NULL;
     else {
         s->list = (char **)malloc(sizeof(char *) * n);
@@ -37,6 +37,7 @@ int Pop(Stack s, char *e) {
     }
     strcpy(e, *(s->top-1));
     s->top --;
+    free(*s->top);
     return 1;
 }
 
@@ -54,4 +55,11 @@ int Locate_s(Stack s, char *e) {
 void show_s(Stack s) {
     for (char **i = s->list; i < s->top; i ++)
         printf("%d:%s\n", i - s->list + 1, *i);
+}
+
+void DestroyStack(Stack s) {
+    for (char **i = s->list; i < s->top; i ++)
+        free(*i);
+    free(s->list);
+    free(s);
 }

@@ -19,5 +19,6 @@ int Front(Queue q, char *e);
 int Locate_q(Queue q, char *e);
 int empty_q(Queue q);
 void show_q(Queue q);
+void DestroyQueue(Queue q);
 
 #endif //SQ_QUEUE_H
