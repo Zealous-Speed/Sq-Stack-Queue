@@ -46,7 +46,7 @@ int empty_s(Stack s) {
 
 int Locate_s(Stack s, char *e) {
     for (char **i = s->list; i < s->top; i ++)
-        if (*i == e)
+        if (strcmp(*i, e) == 0)
             return i - s->list;
     return -1;
 }

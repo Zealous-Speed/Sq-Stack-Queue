@@ -1,19 +1,22 @@
-#include "stack.h"
-#include "queue.h"
+#include "parkinglot.h"
 
 #include <stdio.h>
 
 int main(void) {
-    Stack s = InitStack(100);
-    Queue q = InitQueue(50);
+    parking_lot pl = InitPL();
+    FILE *fp = fopen("data/test.txt", "r");
     char str[2000];
-    FILE *p = fopen("data/test.txt", "r");
-    while (fscanf(p, "%s", str) != EOF) {
-        Push(s, str);
-        EnQueue(q, str);
+    while (fgets(str, 2000, fp)) {
+        for (int i = 0; str[i] != '\0'; i ++)
+            if (str[i] == '\n') {
+                str[i] = '\0';
+                break;
+            }
+        entry(pl, str);
     }
-    show_s(s);
-    show_q(q);
+    scanf("%s", str);
+    leave(pl, str);
+    show(pl, 3);
     return 0;
 }
 

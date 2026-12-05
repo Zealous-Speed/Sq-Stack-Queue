@@ -72,7 +72,7 @@ int empty_q(Queue q) {
 int Locate_q(Queue q, char *e) {
     qnode *p = q->front->next;
     int i = 1;
-    while (p->str != e && p) {
+    while (strcmp(p->str, e) != 0 && p) {
         p = p->next;
         i ++;
     }

@@ -7,7 +7,8 @@ parking_lot InitPL() {
     parking_lot pl = (parking_lot)malloc(sizeof(parking_lot));
     if (!pl)
         return NULL;
-    scanf("åœè½¦åœºå®¹é‡ï¼š%dï¼Œç­‰å¾…é˜Ÿåˆ—å®¹é‡ï¼š%d", pl->n, pl->m);
+    printf("ÇëÊäÈëÍ£³µ³¡ÈİÁ¿ºÍµÈ´ı¶ÓÁĞÈİÁ¿£º");
+    scanf("%d%d", &pl->n, &pl->m);
     pl->s = InitStack(pl->n);
     pl->q = InitQueue(pl->m);
     return pl;
@@ -17,17 +18,17 @@ int entry(parking_lot pl, char *str) {
     if (empty_q(pl->q)) {
         int i = Push(pl->s, str);
         if (i == 1) {
-            printf("%såœè½¦æˆåŠŸï¼\n", str);
+            printf("%sÍ£³µ³É¹¦£¡\n", str);
             return 1;
         }
     }
     int j = EnQueue(pl->q, str);
     if (j == 1) {
-        printf("%sæˆåŠŸè¿›å…¥ç­‰å¾…é˜Ÿåˆ—ï¼\n", str);
+        printf("%s³É¹¦½øÈëµÈ´ı¶ÓÁĞ£¡\n", str);
         return 2;
     }
     else {
-        printf("%sæ— æ³•è¿›å…¥è¯¥åœè½¦åœºï¼\n", str);
+        printf("%sÎŞ·¨½øÈë¸ÃÍ£³µ³¡£¡\n", str);
         return 0;
     }
 }
@@ -37,14 +38,14 @@ int leave(parking_lot pl, char *str) {
     if (i != -1) {
         Stack tmp = InitStack(pl->n);
         char s0[2000];
-        int len = pl->s->top-pl->s->list;
+        int len = pl->s->top-pl->s->list - i;
         for (int j = 0; j < len; j ++) {
             Pop(pl->s, s0);
             Push(tmp, s0);
         }
         Pop(tmp, s0);
-        printf("%sç¦»å¼€åœè½¦åœº\n", s0);
-        while (empty_s(tmp)) {
+        printf("%sÀë¿ªÍ£³µ³¡\n", s0);
+        while (!empty_s(tmp)) {
             Pop(tmp, s0);
             Push(pl->s, s0);
         }
@@ -55,7 +56,7 @@ int leave(parking_lot pl, char *str) {
         return 1;
     }
     else {
-        printf("%sä¸åœ¨åœè½¦åœºå†…ï¼\n", str);
+        printf("%s²»ÔÚÍ£³µ³¡ÄÚ£¡\n", str);
         return 0;
     }
 }
@@ -64,15 +65,15 @@ int locate(parking_lot pl, char *str) {
     int i = Locate_s(pl->s, str);
     int j = Locate_q(pl->q, str);
     if (i != -1) {
-        printf("%s åœ¨ %s çš„ç¬¬ %d ä¸ªï¼›\n", str, "åœè½¦åœº", i+1);
+        printf("%s ÔÚ %s µÄµÚ %d ¸ö£»\n", str, "Í£³µ³¡", i+1);
         return 1;
     }
     else if (j != -1) {
-        printf("%s åœ¨ %s çš„ç¬¬ %d ä¸ªï¼›\n", str, "ç­‰å¾…é˜Ÿåˆ—", j+1);
+        printf("%s ÔÚ %s µÄµÚ %d ¸ö£»\n", str, "µÈ´ı¶ÓÁĞ", j+1);
         return 1;
     }
     else {
-        printf("%sä¸åœ¨åœè½¦åœºæˆ–ç­‰å¾…é˜Ÿåˆ—ä¸­\n", str);
+        printf("%s²»ÔÚÍ£³µ³¡»òµÈ´ı¶ÓÁĞÖĞ\n", str);
         return 0;
     }
 }
@@ -88,10 +89,12 @@ void show(parking_lot pl, int i) {
             break;
         }
         case 3 : {
+            show_s(pl->s);
+            show_q(pl->q);
             break;
         }
         default: {
-            printf("æ ¼å¼é”™è¯¯ï¼è¯·é‡æ–°è¾“å…¥ï¼š\n");
+            printf("¸ñÊ½´íÎó£¡ÇëÖØĞÂÊäÈë£º\n");
             break;
         }
     }
