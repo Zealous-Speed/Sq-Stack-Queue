@@ -7,7 +7,7 @@ int main(void) {
     FILE *fp = fopen("data/test.txt", "r");
     char str[2000];
     while (fgets(str, 2000, fp)) {
-        for (int i = 0; str[i] != '\0'; i ++)
+        for (int i = 0; str[i] != '\0'; i++)
             if (str[i] == '\n') {
                 str[i] = '\0';
                 break;

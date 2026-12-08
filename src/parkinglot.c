@@ -4,7 +4,7 @@
 #include <stdlib.h>
 
 parking_lot InitPL() {
-    parking_lot pl = (parking_lot)malloc(sizeof(*pl));
+    parking_lot pl = (parking_lot) malloc(sizeof(*pl));
     if (!pl)
         return NULL;
     printf("请输入停车场容量和等待队列容量：");
@@ -26,8 +26,7 @@ int entry(parking_lot pl, char *str) {
     if (j == 1) {
         printf("%s成功进入等待队列！\n", str);
         return 2;
-    }
-    else {
+    } else {
         printf("%s无法进入该停车场！\n", str);
         return 0;
     }
@@ -38,8 +37,8 @@ int leave(parking_lot pl, char *str) {
     if (i != -1) {
         Stack tmp = InitStack(pl->n);
         char s0[2000];
-        int len = pl->s->top-pl->s->list - i;
-        for (int j = 0; j < len; j ++) {
+        int len = pl->s->top - pl->s->list - i;
+        for (int j = 0; j < len; j++) {
             Pop(pl->s, s0);
             Push(tmp, s0);
         }
@@ -55,8 +54,7 @@ int leave(parking_lot pl, char *str) {
         }
         DestroyStack(tmp);
         return 1;
-    }
-    else {
+    } else {
         printf("%s不在停车场内！\n", str);
         return 0;
     }
@@ -66,14 +64,12 @@ int locate(parking_lot pl, char *str) {
     int i = Locate_s(pl->s, str);
     int j = Locate_q(pl->q, str);
     if (i != -1) {
-        printf("%s 在 %s 的第 %d 个；\n", str, "停车场", i+1);
+        printf("%s 在 %s 的第 %d 个；\n", str, "停车场", i + 1);
         return 1;
-    }
-    else if (j != -1) {
-        printf("%s 在 %s 的第 %d 个；\n", str, "等待队列", j+1);
+    } else if (j != -1) {
+        printf("%s 在 %s 的第 %d 个；\n", str, "等待队列", j + 1);
         return 1;
-    }
-    else {
+    } else {
         printf("%s不在停车场或等待队列中\n", str);
         return 0;
     }
@@ -89,7 +85,7 @@ void show(parking_lot pl, int i) {
             show_q(pl->q);
             break;
         }
-        case 3 : {
+        case 3: {
             show_s(pl->s);
             show_q(pl->q);
             break;

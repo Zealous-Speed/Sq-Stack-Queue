@@ -5,10 +5,10 @@
 #include <string.h>
 
 Stack InitStack(int n) {
-    Stack s = (Stack)malloc(n * sizeof(*s));
+    Stack s = (Stack) malloc(n * sizeof(*s));
     if (!s) return NULL;
     else {
-        s->list = (char **)malloc(sizeof(char *) * n);
+        s->list = (char **) malloc(sizeof(char *) * n);
         if (!s->list) return NULL;
         else {
             s->top = s->list;
@@ -23,10 +23,10 @@ int Push(Stack s, char *e) {
         printf("停车场（栈）已满！\n");
         return 0;
     }
-    char *p = (char *)malloc(strlen(e) + 1);
+    char *p = (char *) malloc(strlen(e) + 1);
     strcpy(p, e);
     *s->top = p;
-    s->top ++;
+    s->top++;
     return 1;
 }
 
@@ -35,8 +35,8 @@ int Pop(Stack s, char *e) {
         printf("停车场（栈）为空！\n");
         return 0;
     }
-    strcpy(e, *(s->top-1));
-    s->top --;
+    strcpy(e, *(s->top - 1));
+    s->top--;
     free(*s->top);
     return 1;
 }
@@ -46,19 +46,19 @@ int empty_s(Stack s) {
 }
 
 int Locate_s(Stack s, char *e) {
-    for (char **i = s->list; i < s->top; i ++)
+    for (char **i = s->list; i < s->top; i++)
         if (strcmp(*i, e) == 0)
             return i - s->list;
     return -1;
 }
 
 void show_s(Stack s) {
-    for (char **i = s->list; i < s->top; i ++)
+    for (char **i = s->list; i < s->top; i++)
         printf("%d:%s\n", i - s->list + 1, *i);
 }
 
 void DestroyStack(Stack s) {
-    for (char **i = s->list; i < s->top; i ++)
+    for (char **i = s->list; i < s->top; i++)
         free(*i);
     free(s->list);
     free(s);

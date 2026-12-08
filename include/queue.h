@@ -1,15 +1,10 @@
 #ifndef SQ_QUEUE_H
 #define SQ_QUEUE_H
 
-typedef struct qnode {
-    char *str;
-    struct qnode *next;
-} qnode;
-
 typedef struct {
-    qnode *front;
-    qnode *rear;
-    int size, len;
+    int front, rear;
+    int size;
+    char **str;
 } *Queue;
 
 Queue InitQueue(int m);

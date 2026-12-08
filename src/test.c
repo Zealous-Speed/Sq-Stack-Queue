@@ -1,12 +1,12 @@
+
 #include "parkinglot.h"
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
 // 测试容量
 #define PARK_SIZE 3
-#define QUEUE_SIZE 2
+#define QUEUE_SIZE 2  // 循环队列牺牲一个存储单元，实际容量为2
 
 int total = 0;
 int failed = 0;
@@ -16,16 +16,16 @@ void check(const char *name, int actual, int expected) {
     total++;
 
     if (actual == expected) {
-        printf("[PASS] %s (result = %d)\n", name, actual);
+        printf("[PASS] %s\n", name);
     }
     else {
         failed++;
-        printf("[FAIL] %s (expected = %d, actual = %d)\n",
+        printf("[FAIL] %s (expected: %d, actual: %d)\n",
                name, expected, actual);
     }
 }
 
-// 创建测试用停车场，不调用带 scanf 的 InitPL()
+// 创建测试用停车场
 parking_lot CreateTestPL(void) {
     parking_lot pl = malloc(sizeof(*pl));
 
@@ -38,7 +38,14 @@ parking_lot CreateTestPL(void) {
     pl->s = InitStack(pl->n);
     pl->q = InitQueue(pl->m);
 
+    // 部分初始化失败时，释放已经创建的资源
     if (!pl->s || !pl->q) {
+        if (pl->s)
+            DestroyStack(pl->s);
+
+        if (pl->q)
+            DestroyQueue(pl->q);
+
         free(pl);
         return NULL;
     }
@@ -51,26 +58,8 @@ void FreeTestPL(parking_lot pl) {
     if (!pl)
         return;
 
-    if (pl->s) {
-        for (char **p = pl->s->list; p < pl->s->top; p++)
-            free(*p);
-
-        free(pl->s->list);
-        free(pl->s);
-    }
-
-    if (pl->q) {
-        qnode *p = pl->q->front;
-
-        while (p) {
-            qnode *next = p->next;
-            free(p->str);
-            free(p);
-            p = next;
-        }
-
-        free(pl->q);
-    }
+    DestroyStack(pl->s);
+    DestroyQueue(pl->q);
 
     free(pl);
 }
@@ -98,7 +87,7 @@ int main(void) {
 
     printf("========== TEST START ==========\n");
     printf("Parking capacity: %d\n", PARK_SIZE);
-    printf("Queue capacity: %d\n", QUEUE_SIZE);
+    printf("Queue capacity: %d\n", QUEUE_SIZE - 1);
 
     // 1. 测试车辆进入
     printf("\n========== 1. ENTRY TEST ==========\n");
@@ -162,6 +151,7 @@ int main(void) {
 
     // 7. 测试结果
     printf("\n========== TEST SUMMARY ==========\n");
+
     printf("Total tests : %d\n", total);
     printf("Passed      : %d\n", total - failed);
     printf("Failed      : %d\n", failed);
