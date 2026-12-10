@@ -5,17 +5,20 @@
 #include <string.h>
 
 Stack InitStack(int n) {
-    Stack s = (Stack) malloc(n * sizeof(*s));
-    if (!s) return NULL;
-    else {
-        s->list = (char **) malloc(sizeof(char *) * n);
-        if (!s->list) return NULL;
-        else {
-            s->top = s->list;
-            s->size = n;
-            return s;
-        }
+    Stack s = (Stack) malloc(sizeof(*s));
+    if (!s) {
+        printf("内存空间不足，请稍后重试！\n");
+        return NULL;
     }
+    s->list = (char **) malloc(sizeof(char *) * n);
+    if (!s->list) {
+        printf("内存空间不足，请稍后重试！\n");
+        free(s);
+        return NULL;
+    }
+    s->top = s->list;
+    s->size = n;
+    return s;
 }
 
 int Push(Stack s, char *e) {
@@ -24,6 +27,10 @@ int Push(Stack s, char *e) {
         return 0;
     }
     char *p = (char *) malloc(strlen(e) + 1);
+    if (!p) {
+        printf("内存空间不足，请稍后重试！\n");
+        return -1;
+    }
     strcpy(p, e);
     *s->top = p;
     s->top++;
@@ -54,7 +61,7 @@ int Locate_s(Stack s, char *e) {
 
 void show_s(Stack s) {
     for (char **i = s->list; i < s->top; i++)
-        printf("%d:%s\n", i - s->list + 1, *i);
+        printf("%d:%s\n", (int)(i - s->list + 1), *i);
 }
 
 void DestroyStack(Stack s) {

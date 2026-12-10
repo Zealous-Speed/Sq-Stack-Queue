@@ -12,8 +12,11 @@ Queue InitQueue(int m) {
     q->front = 0;
     q->rear = 0;
     q->str = (char **)malloc(sizeof(char *) * q->size);
-    if (!q->str)
+    if (!q->str) {
+        printf("内存空间不足，请稍后重试！\n");
+        free(q);
         return NULL;
+    }
     return q;
 }
 

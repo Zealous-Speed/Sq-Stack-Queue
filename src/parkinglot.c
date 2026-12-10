@@ -8,9 +8,26 @@ parking_lot InitPL() {
     if (!pl)
         return NULL;
     printf("请输入停车场容量和等待队列容量：");
-    scanf("%d%d", &pl->n, &pl->m);
-    pl->s = InitStack(pl->n);
-    pl->q = InitQueue(pl->m);
+    if (scanf("%d%d", &pl->n, &pl->m) == 2) {
+        if (pl->n <= 0 || pl->m < 0) {
+            printf("请保证停车场容量为正数，等待队里额容量非负！\n");
+            free(pl);
+            return NULL;
+        }
+        pl->s = InitStack(pl->n);
+        pl->q = InitQueue(pl->m);
+        if (pl->s == NULL || pl->q == NULL) {
+            if (pl->s != NULL) DestroyStack(pl->s);
+            if (pl->q != NULL) DestroyQueue(pl->q);
+            free(pl);
+            return NULL;
+        }
+    }
+    else {
+        printf("输入错误！\n");
+        free(pl);
+        return NULL;
+    }
     return pl;
 }
 
@@ -21,6 +38,8 @@ int entry(parking_lot pl, char *str) {
             printf("%s停车成功！\n", str);
             return 1;
         }
+        else if (i == -1)
+            return -1;
     }
     int j = EnQueue(pl->q, str);
     if (j == 1) {
@@ -40,17 +59,20 @@ int leave(parking_lot pl, char *str) {
         int len = pl->s->top - pl->s->list - i;
         for (int j = 0; j < len; j++) {
             Pop(pl->s, s0);
-            Push(tmp, s0);
+            int t = Push(tmp, s0);
+            if (t == -1)
+                return -1;
         }
         Pop(tmp, s0);
         printf("%s离开停车场\n", s0);
-        while (!empty_s(tmp)) {
+        int t1 = 1, t2 = 1;
+        while (t1 == 1 && !empty_s(tmp)) {
             Pop(tmp, s0);
-            Push(pl->s, s0);
+            t1 = Push(pl->s, s0);
         }
-        if (!empty_q(pl->q)) {
+        if (t2 == 1 && !empty_q(pl->q)) {
             DeQueue(pl->q, s0);
-            Push(pl->s, s0);
+            t2 = Push(pl->s, s0);
         }
         DestroyStack(tmp);
         return 1;
@@ -78,15 +100,19 @@ int locate(parking_lot pl, char *str) {
 void show(parking_lot pl, int i) {
     switch (i) {
         case 1: {
+            printf("停车场：\n");
             show_s(pl->s);
             break;
         }
         case 2: {
+            printf("等待队列：\n");
             show_q(pl->q);
             break;
         }
         case 3: {
+            printf("停车场：\n");
             show_s(pl->s);
+            printf("等待队列：\n");
             show_q(pl->q);
             break;
         }
@@ -102,4 +128,5 @@ void destroyPL(parking_lot pl) {
     DestroyQueue(pl->q);
     pl->s = NULL;
     pl->q = NULL;
+    free(pl);
 }
